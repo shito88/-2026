@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝙰𝚁𝚇 𝙰𝙸 𝙷𝙰𝙲𝙺  - VIP MOD</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{
+    width:100%;height:100%;background:#000;overflow:hidden;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+iframe{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    border:none;z-index:1;
+}
+
+/* মেইন সিগনাল বক্স */
+.signalBox{
+    width:250px;padding:15px;position:fixed;top:50px;left:50px;
+    border-radius:20px;color:#fff;text-align:center;z-index:9999;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    cursor:move;pointer-events:auto;
+    box-shadow: 0 0 20px rgba(0,255,255,0.2);
+}
+
+/* এনিমেটেড ইনফো বক্স */
+.info-box {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid #0ff;
+    font-weight: bold;
+    animation: borderGlow 5s infinite linear;
+}
+
+@keyframes borderGlow {
+    0% { border-color: #0ff; box-shadow: 0 0 10px #0ff; }
+    25% { border-color: #f0f; box-shadow: 0 0 10px #f0f; }
+    50% { border-color: #0f0; box-shadow: 0 0 10px #0f0; }
+    75% { border-color: #ff0; box-shadow: 0 0 10px #ff0; }
+    100% { border-color: #0ff; box-shadow: 0 0 10px #0ff; }
+}
+
+.header{font-size:16px;font-weight:bold;color:#0ff;}
+.subheader{font-size:12px;color:#f0f;}
+.clock-text{font-size:16px; color: #fff;}
+.period-text{font-size:14px; color: #00eaff;}
+.signal{font-size:20px;font-weight:bold;}
+.signal.BIG{color:#ff3333; text-shadow: 0 0 8px #ff3333;}
+.signal.SMALL{color:#3399ff; text-shadow: 0 0 8px #3399ff;}
+
+.number-box{
+    width:70px;height:45px;margin:8px auto;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;font-weight:bold;border-radius:10px;color:#fff;
+}
+.green{background:#00c853;} .red{background:#ff1744;}
+.violet{background:#aa00ff;} .blue{background:#2979ff;}
+
+/* লগইন ফরম */
+.login-form input{
+    width:100%;padding:10px;margin:10px 0;
+    border:none;border-radius:8px;
+}
+.login-form button{
+    width: 100%; padding:10px; border:none; border-radius:8px;
+    background:#0ff; font-weight:bold; cursor:pointer;
+}
+
+/* টেলিগ্রাম ফ্লোটিং বাটন */
+.tg-float {
+    position: fixed; bottom: 25px; right: 25px;
+    width: 55px; height: 55px; z-index: 10000;
+    background: #0088cc; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.tg-float img { width: 32px; height: 32px; }
+
+/* হাইড লোগো বাটন */
+.toggleBtn{
+    position:fixed;top:20px;right:20px;width:60px;height:60px;
+    border-radius:50%;display:none; cursor:move;z-index:9998;
+    background-image: url('https://files.catbox.moe/2opfvj.jpg');
+    background-size: cover; background-position: center;
+    border: 3px solid #0ff; box-shadow: 0 0 15px #0ff;
+}
+
+.buttons{display:flex;justify-content:space-between; margin-top: 5px;}
+.btn{ padding:6px 12px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; font-size: 11px;}
+.hide{background:#555;color:#fff;}
+.exit{background:#f33;color:#fff;}
+
+.dev-credit{
+    position:fixed;bottom:8px;left:10px;font-size:10px;
+    font-weight:600;color:rgba(255,255,255,0.6);z-index:9999;
+}
+</style>
+</head>
+
+<body>
+
+<iframe src="https://dkwin9.com/#/register?invitationCode=38381109058"></iframe>
+
+<a href="https://t.me/TpX_hack_tools" class="tg-float" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">
+</a>
+
+<div class="signalBox" id="signalBox">
+    <div class="login-form" id="loginForm">
+        <div class="header" style="margin-bottom:10px;">TpX LOGIN</div>
+        <input type="password" id="password" placeholder="Enter Password">
+        <button onclick="login()">Login</button>
+        <div class="error" id="errorMsg" style="color:red; font-size:12px; margin-top:5px;"></div>
+    </div>
+
+    <div id="mainContent" style="display:none;">
+        <div class="info-box">
+            <div class="header">𝙰𝚁𝚇 𝙰𝙸 𝙷𝙰𝙲𝙺  </div>
+            <div class="subheader">WINGO 30S VIP MOD</div>
+        </div>
+
+        <div class="info-box">
+            <div class="clock-text" id="clock">--:--:-- --</div>
+        </div>
+
+        <div class="info-box">
+            <div id="currentPeriod" class="period-text">Period: --</div>
+        </div>
+
+        <div class="info-box" style="animation-duration: 3s; border-width: 1px;">
+            <div id="nextTime" style="font-size: 13px;">Next Update: --s</div>
+        </div>
+
+        <div class="info-box">
+            <div style="font-size: 14px;">Prediction: <span id="signal" class="signal">-</span></div>
+            <div class="number-box" id="numberBox">-</div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn hide" id="hideBtn">HIDE</button>
+            <button class="btn exit" id="exitBtn">EXIT</button>
+        </div>
+    </div>
+</div>
+
+<div class="toggleBtn" id="toggleBtn"></div>
+<div class="dev-credit">Developer by ☞ 𝙰𝚁𝚇 𝙲𝙾𝙳𝙸𝙽𝙶 𝚉𝙾𝙽𝙴</div>
+
+<script>
+const CORRECT_PASSWORD="Rockybhai";
+let timer=null;
+
+function login(){
+    const pass=document.getElementById("password").value;
+    if(pass===CORRECT_PASSWORD){
+        loginForm.style.display="none";
+        mainContent.style.display="block";
+        startClock();
+        updatePeriodBox();
+    }else errorMsg.innerText="Wrong Password!";
+}
+
+// ১২ ঘণ্টার AM/PM ফরম্যাট
+function startClock(){
+    setInterval(()=>{
+        const now = new Date();
+        let h = now.getHours();
+        const m = String(now.getMinutes()).padStart(2, '0');
+        const s = String(now.getSeconds()).padStart(2, '0');
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12; 
+        clock.innerText = h + ":" + m + ":" + s + " " + ampm;
+    },1000);
+}
+
+function generate(){
+    const n=Math.floor(Math.random()*10);
+    const signal=n>=5?"BIG":"SMALL";
+    const signalEl=document.getElementById("signal");
+    const box=document.getElementById("numberBox");
+    signalEl.innerText=signal;
+    signalEl.className="signal "+signal;
+    box.innerText=n;
+    box.className="number-box "+(n==0?"violet":n==5?"blue":n<5?"green":"red");
+}
+
+function generatePeriod(){
+    const now=new Date();
+    const istOffset=5.5*60;
+    const utc=now.getTime()+(now.getTimezoneOffset()*60000);
+    const t=new Date(utc+(istOffset*60000));
+    const h=t.getHours(),m=t.getMinutes(),s=t.getSeconds();
+    const startH=5,startM=30;
+    let sec=(h*3600+m*60+s)-(startH*3600+startM*60);
+    if(sec<0)sec=0;
+    const total=Math.floor(sec/30);
+    const up=total+1;
+    const date=t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');
+    return{period:date+"100005"+String(up).padStart(4,'0'),remaining:30-(s%30)};
+}
+
+function updatePeriodBox(){
+    if(timer) clearInterval(timer);
+    const p=generatePeriod();
+    let r=p.remaining;
+    currentPeriod.innerText="Period: "+p.period;
+    nextTime.innerText="Next Update: "+r+"s";
+    generate();
+    timer=setInterval(()=>{
+        r--;
+        nextTime.innerText="Next Update: "+r+"s";
+        if(r<=0){
+            clearInterval(timer);
+            updatePeriodBox();
+        }
+    },1000);
+}
+
+hideBtn.onclick=()=>{signalBox.style.display="none";toggleBtn.style.display="block";}
+toggleBtn.onclick=()=>{signalBox.style.display="block";toggleBtn.style.display="none";}
+exitBtn.onclick=()=>{if(confirm("Exit?"))window.location.reload();}
+
+// Draggable System
+function makeDraggable(el) {
+    let isDown=false, offset=[0,0];
+    const start = (e) => {
+        isDown = true;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        offset = [el.offsetLeft - clientX, el.offsetTop - clientY];
+    };
+    const move = (e) => {
+        if(!isDown) return;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        el.style.left = (clientX + offset[0]) + 'px';
+        el.style.top = (clientY + offset[1]) + 'px';
+    };
+    el.addEventListener('mousedown', start);
+    el.addEventListener('touchstart', start);
+    window.addEventListener('mousemove', move);
+    window.addEventListener('touchmove', move);
+    window.addEventListener('mouseup', () => isDown=false);
+    window.addEventListener('touchend', () => isDown=false);
+}
+
+makeDraggable(signalBox);
+makeDraggable(toggleBtn);
+</script>
+
+</body>
+</html>
